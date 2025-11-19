@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Entrar</h1>
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  <div class="mb-3">
+    {{ form.email.label(class_='form-label') }}
+    {{ form.email(class_='form-control') }}
+    {% for e in form.email.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+  </div>
+  <div class="mb-3">
+    {{ form.password.label(class_='form-label') }}
+    {{ form.password(class_='form-control') }}
+    {% for e in form.password.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+  </div>
+  <div class="form-check mb-3">
+    {{ form.remember(class_='form-check-input') }}
+    {{ form.remember.label(class_='form-check-label') }}
+  </div>
+  {{ form.submit(class_='btn btn-primary') }}
+  <a class="btn btn-link" href="{{ url_for('auth.forgot') }}">Esqueci minha senha</a>
+</form>
+{% endblock %}

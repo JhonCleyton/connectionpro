@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="mb-3">Configurações</h1>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="form-check form-switch mb-3">
+    {{ form.notif_email(class_='form-check-input') }}
+    {{ form.notif_email.label(class_='form-check-label') }}
+  </div>
+  <div class="mb-3">
+    {{ form.profile_visibility.label(class_='form-label') }}
+    {{ form.profile_visibility(class_='form-select') }}
+  </div>
+  {{ form.submit(class_='btn btn-primary') }}
+</form>
+{% endblock %}

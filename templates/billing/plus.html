@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="mb-3">ConnectionPro Plus</h1>
+<p>Seu plano atual: <span class="badge bg-info">{{ current_user.plan }}</span></p>
+<form method="post" action="{{ url_for('billing.upgrade') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button class="btn btn-success" type="submit">Ativar Plus</button>
+</form>
+{% endblock %}
